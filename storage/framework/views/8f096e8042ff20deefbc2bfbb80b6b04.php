@@ -29,7 +29,6 @@
             <thead>
                 <tr>
                     <th>Tên sản phẩm</th>
-                    <!-- Xóa cột ảnh để bảng đều -->
                     <th>Danh mục</th>
                     <th>Tác giả</th>
                     <th>Giá</th>

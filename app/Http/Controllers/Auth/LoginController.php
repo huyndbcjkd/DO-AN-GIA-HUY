@@ -24,14 +24,17 @@ class LoginController extends Controller
 
         if (auth()->attempt($credentials, $request->remember)) {
             $user = auth()->user();
-            
+            if (!$user->is_active) {
+                auth()->logout();
+                return back()->withErrors([
+                    'email' => 'Tài khoản của bạn đã bị khóa. Vui lòng liên hệ quản trị viên.',
+                ])->onlyInput('email');
+            }
             if ($user->isAdmin()) {
                 return redirect()->route('admin.dashboard');
             }
-            
             return redirect()->route('customer.home');
         }
-
         return back()->withErrors([
             'email' => 'Email hoặc mật khẩu không chính xác.',
         ])->onlyInput('email');

@@ -79,16 +79,17 @@ class ProductController extends Controller
         $validated['slug'] = Str::slug($validated['name']);
         $product->update($validated);
         return redirect()->route('admin.products.index')->with('success', 'Sản phẩm đã được cập nhật');
-        /**
-         * Thông báo lỗi tiếng Việt cho validate
-         */
-        public static function messages()
-        {
-            return [
-                'price.max' => 'Giá không được vượt quá 6 chữ số.',
-                'discount_price.max' => 'Giá khuyến mãi không được vượt quá 6 chữ số.',
-            ];
-        }
+    }
+
+    /**
+     * Thông báo lỗi tiếng Việt cho validate
+     */
+    public static function messages()
+    {
+        return [
+            'price.max' => 'Giá không được vượt quá 6 chữ số.',
+            'discount_price.max' => 'Giá khuyến mãi không được vượt quá 6 chữ số.',
+        ];
     }
 
     public function destroy(Product $product)
