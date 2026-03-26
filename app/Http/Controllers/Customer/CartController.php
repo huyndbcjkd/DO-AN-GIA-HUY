@@ -55,13 +55,21 @@ class CartController extends Controller
 
     public function update(Request $request, $cartItemId)
     {
+        // Xác thực số lượng hợp lệ (ví dụ: tối đa 100)
+        $validated = $request->validate([
+            'quantity' => 'required|integer|min:1|max:100',
+        ], [
+            'quantity.max' => 'Số lượng tối đa cho phép là 100.',
+            'quantity.min' => 'Số lượng tối thiểu là 1.',
+        ]);
+
         $cartItem = CartItem::findOrFail($cartItemId);
-        
+
         if ($cartItem->user_id != Auth::id()) {
             abort(403);
         }
 
-        $cartItem->quantity = $request->quantity;
+        $cartItem->quantity = $validated['quantity'];
         $cartItem->save();
 
         return redirect()->back()->with('success', 'Cập nhật giỏ hàng thành công');
